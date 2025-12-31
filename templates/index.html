@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhoneFinder AI - Your Smartphone Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="logo">PhoneFinder<span class="ai">AI</span></h1>
+            <p class="tagline">Your futuristic smartphone recommendation assistant</p>
+        </header>
+
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="avatar">
+                    <div class="avatar-circle"></div>
+                </div>
+                <div class="chat-info">
+                    <h3>PhoneFinder Assistant</h3>
+                    <p>Online • Ready to help</p>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your PhoneFinder AI assistant. I'll help you find the perfect smartphone based on your needs.</p>
+                        <p>Let's start with a few questions to understand what you're looking for.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="preference-form" id="preferenceForm">
+                    <div class="form-section">
+                        <h3>What will be your primary use for the phone?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-use-case="gaming">Gaming</button>
+                            <button class="option-btn" data-use-case="photography">Photography</button>
+                            <button class="option-btn" data-use-case="videography">Videography</button>
+                            <button class="option-btn" data-use-case="content_creation">Content Creation</button>
+                            <button class="option-btn" data-use-case="casual">Casual Use</button>
+                            <button class="option-btn" data-use-case="productivity">Productivity</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>What's your budget range?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-budget="budget">Budget (₹8,000-40,000)</button>
+                            <button class="option-btn" data-budget="mid">Mid-Range (₹40,000-65,000)</button>
+                            <button class="option-btn" data-budget="premium">Premium (₹65,000+)</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Storage Requirements?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-storage="low">64-128GB</button>
+                            <button class="option-btn" data-storage="medium">256GB</button>
+                            <button class="option-btn" data-storage="high">512GB+</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Preferred Display Size?</h3>
+                        <div class="options-grid">
+                            <button class="option-btn" data-display_size="small">Small (<6")</button>
+                            <button class="option-btn" data-display_size="medium">Medium (6-6.5")</button>
+                            <button class="option-btn" data-display_size="large">Large (>6.5")</button>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>What's most important to you?</h3>
+                        <div class="priority-grid">
+                            <div class="priority-item">
+                                <label for="camera">Camera Quality</label>
+                                <select id="camera" class="priority-select">
+                                    <option value="">Not Important</option>
+                                    <option value="medium">Somewhat Important</option>
+                                    <option value="high">Very Important</option>
+                                </select>
+                            </div>
+                            <div class="priority-item">
+                                <label for="battery">Battery Life</label>
+                                <select id="battery" class="priority-select">
+                                    <option value="">Not Important</option>
+                                    <option value="medium">Somewhat Important</option>
+                                    <option value="high">Very Important</option>
+                                </select>
+                            </div>
+                            <div class="priority-item">
+                                <label for="performance">Performance</label>
+                                <select id="performance" class="priority-select">
+                                    <option value="">Not Important</option>
+                                    <option value="medium">Somewhat Important</option>
+                                    <option value="high">Very Important</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+<div class="form-section">
+    <h3>Do you have a brand preference?</h3>
+    <div class="options-grid">
+        <button class="option-btn" data-brand="">🌍 Any Brand</button>
+        <button class="option-btn" data-brand="Apple">🍎 Apple</button>
+        <button class="option-btn" data-brand="Samsung">📱 Samsung</button>
+        <button class="option-btn" data-brand="OnePlus">🔴 OnePlus</button>
+        <button class="option-btn" data-brand="Xiaomi">⚫ Xiaomi</button>
+        <button class="option-btn" data-brand="Vivo">🔵 Vivo</button>
+        <button class="option-btn" data-brand="Realme">🎨 Realme</button>
+        <button class="option-btn" data-brand="Oppo">🟢 Oppo</button>
+        <button class="option-btn" data-brand="Google">🔶 Google</button>
+        <button class="option-btn" data-brand="Nothing">⚪ Nothing</button>
+        <button class="option-btn" data-brand="iQOO">🔷 iQOO</button>
+        <button class="option-btn" data-brand="Honor">💜 Honor</button>
+    </div>
+</div>
+
+                    <button id="findPhones" class="cta-button">Find My Perfect Phone</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="results-container" id="resultsContainer" style="display: none;">
+            <h2>Your Personalized Recommendations</h2>
+            <div class="recommendations" id="recommendations">
+                <!-- Recommendations will be inserted here -->
+            </div>
+            <button id="startOver" class="cta-button secondary">Start Over</button>
+        </div>
+
+        <!-- Analysis Section -->
+        <div class="analysis-container" id="analysisContainer" style="display: none;">
+            <h2>📊 Market Insights & Analysis</h2>
+            <div class="analysis-content" id="analysisContent">
+                <!-- Analysis content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

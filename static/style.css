@@ -1,0 +1,734 @@
+:root {
+    --primary: #6C63FF;
+    --primary-dark: #5A52D3;
+    --secondary: #FF6584;
+    --dark: #2A2D3E;
+    --darker: #1F2232;
+    --light: #F5F5F7;
+    --accent: #00D4FF;
+    --text: #E2E2E2;
+    --text-secondary: #A0A0A0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px 0;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.ai {
+    font-size: 1.2em;
+    vertical-align: super;
+}
+
+.tagline {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+.chat-container {
+    background: rgba(42, 45, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background: rgba(31, 34, 50, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar {
+    margin-right: 15px;
+}
+
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.avatar-circle::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.3;
+    top: 10px;
+    left: 10px;
+}
+
+.chat-info h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.chat-info p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.chat-messages {
+    padding: 20px;
+    height: 300px;
+    overflow-y: auto;
+}
+
+.message {
+    margin-bottom: 20px;
+    display: flex;
+}
+
+.bot-message {
+    justify-content: flex-start;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 15px 20px;
+    border-radius: 18px;
+    position: relative;
+}
+
+.bot-message .message-content {
+    background: rgba(108, 99, 255, 0.2);
+    border: 1px solid rgba(108, 99, 255, 0.3);
+    border-top-left-radius: 5px;
+}
+
+.user-message .message-content {
+    background: rgba(255, 101, 132, 0.2);
+    border: 1px solid rgba(255, 101, 132, 0.3);
+    border-top-right-radius: 5px;
+}
+
+.chat-input-container {
+    padding: 20px;
+    background: rgba(31, 34, 50, 0.7);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+.form-section h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.option-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    padding: 12px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+.option-btn:hover {
+    background: rgba(108, 99, 255, 0.2);
+    border-color: var(--primary);
+}
+
+.option-btn.selected {
+    background: rgba(108, 99, 255, 0.3);
+    border-color: var(--primary);
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+}
+
+.priority-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.priority-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.priority-item label {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.priority-select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+.cta-button {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.4);
+}
+
+.cta-button.secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cta-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.results-container {
+    background: rgba(42, 45, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.results-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.recommendations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.phone-card {
+    background: rgba(31, 34, 50, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.phone-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary);
+}
+
+.phone-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+
+.phone-brand {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.phone-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 15px;
+}
+
+.phone-description {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.phone-specs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.spec {
+    text-align: center;
+}
+
+.spec-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.spec-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.spec-bar {
+    height: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.spec-fill {
+    height: 100%;
+    border-radius: 5px;
+}
+
+.camera-fill {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    width: 0%;
+}
+
+.battery-fill {
+    background: linear-gradient(90deg, #00D4FF 0%, #00B894 100%);
+    width: 0%;
+}
+
+.performance-fill {
+    background: linear-gradient(90deg, #FF6584 0%, #FF9F43 100%);
+    width: 0%;
+}
+
+.phone-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 15px 0;
+    font-size: 0.9rem;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-score {
+    text-align: center;
+    padding: 10px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+}
+
+/* Analysis Styles */
+.analysis-container {
+    background: rgba(42, 45, 62, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+.analysis-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.analysis-insights {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(31, 34, 50, 0.7);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.insight-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.insight-card {
+    background: rgba(42, 45, 62, 0.8);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+}
+
+.analysis-chart {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.correlation-insights {
+    margin-top: 20px;
+}
+
+.correlation-list {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.correlation-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+}
+
+.correlation-value.strong {
+    color: #00D4FF;
+    font-weight: bold;
+}
+
+.correlation-value.weak {
+    color: var(--text-secondary);
+}
+
+.comparison-chart {
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(31, 34, 50, 0.7);
+    border-radius: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .logo {
+        font-size: 2.2rem;
+    }
+    
+    .options-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .priority-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chat-messages {
+        height: 250px;
+    }
+    
+    .phone-details {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Scrollbar Styling */
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+/* Indian Market Specific Styles */
+.phone-price-indian {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.price-inr {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary);
+}
+
+.india-launch {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: rgba(255, 193, 7, 0.2);
+    padding: 4px 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.phone-popularity {
+    margin-bottom: 15px;
+}
+
+.popularity-badge {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(76, 175, 80, 0.1);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.popularity-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.popularity-score {
+    font-weight: 700;
+    color: #4CAF50;
+}
+
+.phone-details-indian {
+    margin: 15px 0;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary);
+}
+
+.detail-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.detail-value {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.best-for-section {
+    margin: 15px 0;
+    padding: 12px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+}
+
+.best-for-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.use-cases {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.use-case-tag {
+    background: rgba(108, 99, 255, 0.2);
+    color: var(--text);
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(108, 99, 255, 0.3);
+}
+
+.buying-advice {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(255, 152, 0, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.best-platform {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.platform-label {
+    font-weight: 600;
+    color: #FF9800;
+}
+
+.platform-value {
+    font-weight: 700;
+    color: var(--text);
+}
+
+.custom-score-indian {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.score-label {
+    font-weight: 600;
+    color: white;
+}
+
+.score-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+}
+
+.buy-links-indian {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.buy-btn.samsung {
+    background: linear-gradient(135deg, #1428a0 0%, #2948d1 100%);
+    color: white;
+}
+
+.buy-btn.apple {
+    background: linear-gradient(135deg, #000000 0%, #434343 100%);
+    color: white;
+}
+
+.buy-btn.oneplus {
+    background: linear-gradient(135, #c00 0%, #f00 100%);
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .detail-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .buy-links-indian {
+        grid-template-columns: 1fr;
+    }
+    
+    .phone-price-indian {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .best-platform {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+}
